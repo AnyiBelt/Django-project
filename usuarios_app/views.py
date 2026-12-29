@@ -10,8 +10,8 @@ from .models import Usuario, PreferenciaStreamer
 @api_view(['GET','POST'])
 def usuarios_List_create(request):
     if request.method == 'GET':
-        usuarios=Usuario.objects.all()
-        serializer=UsuarioSerializer(usuarios, many=True)
+        usuarios = Usuario.objects.all()
+        serializer = UsuarioSerializer(usuarios, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
     elif request.method == 'POST':
         serializer = UsuarioSerializer(data=request.data)
