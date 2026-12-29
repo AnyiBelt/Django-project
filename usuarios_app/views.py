@@ -8,13 +8,13 @@ from .twitch_service import obtener_datos_streamer
 from .models import Usuario, PreferenciaStreamer
 
 @api_view(['GET','POST'])
-def users_List_create(request):
+def usuarios_List_create(request):
     if request.method == 'GET':
         usuarios=Usuario.objects.all()
         serializer=UsuarioSerializer(usuarios, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
     elif request.method == 'POST':
-        serializer = UsuarioSerializer(data=request)
+        serializer = UsuarioSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -27,7 +27,7 @@ def preferencias_list_create(request):
         serializer=PreferenciaStreamerSerializer(preferencias, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
     elif request.method == 'POST':
-        serializer = PreferenciaStreamerSerializer(data=request)
+        serializer = PreferenciaStreamerSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -51,9 +51,9 @@ def usuario_detail(request, id):
         serializer=UsuarioSerializer(usuario, data=request.data)
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     elif request.method == 'DELETE':
         usuario.delete()
-        return Response({"mensaje":"Usuario Eliminado Exitosamente"}, status=status.HTTP_204_NO_CONTENT)
+        return Response({"mensaje":"Usuario Eliminado Exitosamente"}, status=status.HTTP_200_OK)
