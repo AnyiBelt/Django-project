@@ -8,7 +8,7 @@ from .twitch_service import obtener_datos_streamer
 from .models import Usuario, PreferenciaStreamer
 
 @api_view(['GET','POST'])
-def usuarios_List_create(request):
+def usuarios_list_create(request):
     if request.method == 'GET':
         usuarios = Usuario.objects.all()
         serializer = UsuarioSerializer(usuarios, many=True)
